@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Birthday Surprise 🎂</title>
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Welcome Page -->
+    <section class="welcome-page">
+
+        <div class="welcome-card">
+
+            <p class="website-name">
+                a little birthday surprise ✨
+            </p>
+
+            <div class="teddy">
+                🧸
+            </div>
+
+            <p class="birthday-text">
+                HAPPY BIRTHDAYYYYY, I MADE THIS FOR YOUUU
+            </p>
+
+            <h1>Do you wanna see it?</h1>
+
+            <div class="buttons">
+                <button id="yesBtn">Yes! ✨</button>
+                <button id="noBtn">No</button>
+            </div>
+
+            <p class="footer-text">
+                Psst... there are cute surprises waiting inside 🌷
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Balloon Surprise Screen -->
+
+<!-- Balloon Heart Tree Screen -->
+<div id="balloonScreen" class="balloon-screen">
+
+    <h1 class="scene-title">A little happiness for you ❤️</h1>
+
+ 
+<div class="tree-scene">
+
+    <svg class="real-tree" viewBox="0 0 650 570"
+         preserveAspectRatio="xMidYMid meet">
+
+        <defs>
+            <linearGradient id="bark" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#382319"/>
+                <stop offset="30%" stop-color="#805239"/>
+                <stop offset="55%" stop-color="#a87550"/>
+                <stop offset="78%" stop-color="#68412d"/>
+                <stop offset="100%" stop-color="#302018"/>
+            </linearGradient>
+        </defs>
+
+        <!-- Main trunk -->
+        <path d="
+            M295 570
+            C300 490 285 430 300 365
+            C310 310 295 245 305 175
+            C308 130 310 85 320 45
+            L350 45
+            C345 110 355 160 350 220
+            C345 290 370 335 355 405
+            C350 470 370 520 375 570 Z"
+            fill="url(#bark)"
+            stroke="#493023" stroke-width="4"/>
+
+        <!-- Thick left main branches -->
+        <g fill="none" stroke="url(#bark)"
+           stroke-linecap="round" stroke-linejoin="round">
+
+            <path d="M320 365 C265 325 215 265 145 205
+                     C115 180 100 160 95 155"
+                  stroke-width="27"/>
+
+            <path d="M310 315 C255 285 205 250 155 215
+                     C120 190 105 165 85 125"
+                  stroke-width="21"/>
+
+            <path d="M315 260 C270 220 245 170 220 105
+                     C210 80 195 60 175 42"
+                  stroke-width="19"/>
+
+            <path d="M305 405 C250 380 210 340 165 295
+                     C130 265 105 250 70 240"
+                  stroke-width="18"/>
+
+            <!-- Thick right main branches -->
+            <path d="M350 365 C405 325 455 265 505 205
+                     C540 165 550 150 555 145"
+                  stroke-width="27"/>
+
+            <path d="M350 315 C405 285 455 245 505 205
+                     C535 175 555 145 570 110"
+                  stroke-width="21"/>
+
+            <path d="M345 255 C385 215 410 165 435 105
+                     C450 75 470 55 490 35"
+                  stroke-width="19"/>
+
+            <path d="M355 405 C405 380 450 340 490 295
+                     C525 265 555 250 590 240"
+                  stroke-width="18"/>
+        </g>
+
+        <!-- Smaller natural branches -->
+        <g fill="none" stroke="#795039"
+           stroke-linecap="round" stroke-linejoin="round"
+           stroke-width="11">
+
+            <path d="M150 205 Q115 175 100 120"/>
+            <path d="M145 205 Q105 205 65 190"/>
+            <path d="M220 270 Q175 235 155 180"/>
+            <path d="M220 270 Q180 275 140 260"/>
+            <path d="M220 105 Q190 85 180 55"/>
+
+            <path d="M505 205 Q545 175 555 120"/>
+            <path d="M505 205 Q550 205 590 190"/>
+            <path d="M445 270 Q485 235 500 180"/>
+            <path d="M445 270 Q490 275 530 260"/>
+            <path d="M435 105 Q465 85 475 55"/>
+
+            <path d="M165 295 Q125 280 100 245"/>
+            <path d="M490 295 Q530 280 555 245"/>
+        </g>
+
+        <!-- Fine twigs -->
+        <g fill="none" stroke="#60402e"
+           stroke-width="5" stroke-linecap="round">
+            <path d="M100 120 L65 85 M100 120 L110 75"/>
+            <path d="M65 190 L35 165 M65 190 L25 205"/>
+            <path d="M180 55 L155 25 M180 55 L195 20"/>
+            <path d="M555 120 L590 85 M555 120 L545 75"/>
+            <path d="M590 190 L620 165 M590 190 L630 205"/>
+            <path d="M475 55 L500 25 M475 55 L460 20"/>
+        </g>
+
+        <!-- Bark texture -->
+        <g fill="none" stroke="#d0a17b"
+           stroke-width="2.5" opacity=".35">
+            <path d="M320 390 Q330 440 324 500"/>
+            <path d="M340 350 Q350 420 345 490"/>
+            <path d="M305 440 Q315 485 308 535"/>
+            <path d="M355 430 Q365 480 360 530"/>
+        </g>
+
+    </svg>
+
+    <!-- Balloons will gather here -->
+    <div id="balloonContainer"></div>
+
+</div>
+
+
+    <p class="scene-caption">Made with lots of good wishes 🌷</p>
+
+</div>
+
+
+<!-- Birthday Page -->
+<section id="birthdayPage" class="birthday-page">
+
+    <div class="birthday-card">
+
+        <h1>Happy Birthday, Beautiful! 🎂</h1>
+
+        <p class="birthday-message">
+            May your life always be filled with happiness,
+            laughter and beautiful memories. 🌸
+        </p>
+
+        <button id="surpriseBtn">Open Your Surprise 💌</button>
+
+        <div id="letterBox" class="letter-box">
+
+    <h2>A little message for you 💗</h2>
+
+    <p>
+        On your special day, I just want to wish you endless happiness.
+        May every day bring you a new reason to smile,
+        may all your dreams come true,
+        and may you always be surrounded by people who care for you. 🌷
+
+        You deserve all the beautiful things in this world.
+        Keep smiling and stay the wonderful person you are. ✨
+    </p>
+
+</div>
+
+<div class="memory-gallery">
+
+    <h2>Little Memories 📸</h2>
+
+    <div class="memory-photos">
+        <img src="./photo1.jpg.webp" alt="Memory 1">
+        <img src="./photo2.jpg.webp" alt="Memory 2">
+        <img src="./photo3.jpg.webp" alt="Memory 3">
+    </div>
+
+    <div class="next-surprise">
+    <h2>And This Is Not The End ✨</h2>
+    <p>I've saved one more little surprise for you...</p>
+
+    <button onclick="showBirthdayWish()">
+        Open Your Birthday Surprise 🎁
+    </button>
+</div>
+
+</div>
+
+    </div>
+
+</section>
+
+
+    <!-- JavaScript File -->
+    <script src="script.js"></script>
+
+    <audio id="birthdayAudio" loop>
+    <source src="./birthday-music.mp3.mp3" type="audio/mpeg">
+</audio>
+
+
+
+
+<button onclick="resetBirthday()" style="position:fixed;bottom:10px;right:10px;z-index:9999;">
+    Restart Website
+</button>
+
+</body>
+</html>

@@ -1,0 +1,1793 @@
+
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Full Page Background */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(
+        135deg,
+        #fffdf9,
+        #fff0f4,
+        #f4e8f5
+    );
+    min-height: 100vh;
+}
+
+/* Welcome Page */
+.welcome-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Main Card */
+.welcome-card {
+    width: 100%;
+    max-width: 650px;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 45px 25px;
+    text-align: center;
+    border-radius: 25px;
+    border: 1px solid #f3dfe6;
+    box-shadow: 0 20px 60px rgba(150, 90, 110, 0.15);
+}
+
+/* Website Name */
+.website-name {
+    color: #bd7188;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 35px;
+}
+
+/* Teddy */
+.teddy {
+    width: 120px;
+    height: 100px;
+    margin: 0 auto 25px;
+    background: #fff0f5;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+    animation: teddyMove 2s infinite ease-in-out;
+}
+
+
+/* Birthday Text */
+.birthday-text {
+    color: #bd7188;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    line-height: 1.7;
+}
+
+/* Main Heading */
+h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    color: #29232b;
+    margin-bottom: 30px;
+}
+
+/* Buttons */
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+button {
+    border: none;
+    padding: 13px 30px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background: #cc507b;
+    color: white;
+}
+
+#noBtn {
+    background: #f8f3f5;
+    color: #333;
+}
+
+button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(180, 90, 120, 0.2);
+}
+
+/* Footer */
+.footer-text {
+    color: #a38c96;
+    font-size: 12px;
+    margin-top: 30px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+    .welcome-card {
+        padding: 35px 18px;
+    }
+
+    .website-name {
+        margin-bottom: 25px;
+    }
+
+    .birthday-text {
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+}
+
+
+
+
+ 
+
+/* =================================
+   BALLOON HEART TREE SCENE
+================================= */
+
+.balloon-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background:
+        radial-gradient(ellipse at 50% 42%, #fff0df 0%, transparent 52%),
+        linear-gradient(180deg, #fce8ef 0%, #f9e9ed 48%, #e9d9e6 100%);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    overflow: hidden;
+    text-align: center;
+    padding: 15px;
+}
+
+.scene-title {
+    color: #a94f70;
+    font-size: clamp(22px, 4vw, 36px);
+    text-align: center;
+    position: relative;
+    z-index: 5;
+    margin: 10px 0;
+    text-shadow: 0 4px 20px #e8a0b655;
+    animation: titleAppear 1.5s ease both;
+}
+
+.scene-caption {
+    color: #a46e84;
+    text-align: center;
+    position: relative;
+    z-index: 5;
+}
+
+/* Tree area - increased width */
+.tree-scene {
+    width: min(96vw, 650px);
+    aspect-ratio: 650 / 570;
+    height: auto;
+    min-height: 0;
+    position: relative;
+    overflow: visible;
+    margin: 0 auto;
+    flex-shrink: 0;
+}
+
+/* SVG tree */
+.real-tree {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    overflow: visible;
+    transform: scale(0.93);
+    transform-origin: center center;
+}
+
+/* Soft sunset glow */
+.tree-scene::before {
+    content: "";
+    position: absolute;
+    width: 75%;
+    height: 65%;
+    left: 12.5%;
+    top: 10%;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(255, 208, 157, .48),
+        rgba(255, 183, 196, .17) 55%,
+        transparent 75%
+    );
+    filter: blur(28px);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Balloon layer */
+#balloonContainer {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    overflow: visible;
+    pointer-events: none;
+}
+
+/* Balloons */
+.heart-balloon {
+    display: block;
+    position: absolute;
+    width: 21px;
+    height: 27px;
+    border-radius: 48% 48% 45% 45%;
+    opacity: 0;
+    overflow: visible;
+    transform-origin: center center;
+    box-shadow:
+        inset 5px 5px 9px rgba(255,255,255,.65),
+        inset -7px -9px 12px rgba(60,0,20,.18),
+        0 7px 13px rgba(75,30,50,.18);
+    will-change: left, top, transform;
+    border: 1px solid rgba(255,255,255,.35);
+}
+
+.heart-balloon::before {
+    content: "";
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    bottom: -3px;
+    left: 10px;
+    background: inherit;
+    transform: rotate(45deg);
+}
+
+/* Curved balloon strings */
+.balloon-string {
+    position: absolute;
+    width: 22px;
+    height: 32px;
+    top: 27px;
+    left: 1px;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.balloon-string path {
+    fill: none;
+    stroke: #8d8581;
+    stroke-width: 1.15;
+    stroke-linecap: round;
+    opacity: .85;
+}
+
+/* Balloon glow after landing */
+.heart-balloon.settled {
+    animation: balloonGlow 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes balloonGlow {
+    from {
+        filter: brightness(1) drop-shadow(0 3px 4px #a34c6944);
+    }
+    to {
+        filter: brightness(1.12) drop-shadow(0 5px 9px #e78aa477);
+    }
+}
+
+/* Sparkles */
+.sparkle {
+    position: absolute;
+    z-index: 2;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #fff2b5;
+    box-shadow: 0 0 12px 4px #ffdf9a88;
+    pointer-events: none;
+    animation: sparkleFloat 5s ease-in-out infinite;
+}
+
+@keyframes sparkleFloat {
+    0% {
+        opacity: 0;
+        transform: translateY(25px) scale(.5);
+    }
+    40% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-90px) scale(1.4);
+    }
+}
+
+@keyframes titleAppear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .tree-scene {
+        width: 96vw;
+        height: auto;
+        aspect-ratio: 650 / 570;
+        min-height: 0;
+    }
+ 
+
+    .heart-balloon {
+        width: 19px;
+        height: 25px;
+    }
+
+    .heart-balloon::before {
+        left: 7px;
+    }
+
+    .balloon-string {
+        transform: scale(.8);
+        transform-origin: top left;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .heart-balloon.settled {
+        animation: none;
+    }
+}
+
+ 
+/* Birthday Message Reveal */
+.birthday-page {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    text-align: center;
+}
+
+.message-card {
+    width: min(90%, 600px);
+    padding: 40px 25px;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.65);
+    box-shadow: 0 10px 40px rgba(180,90,120,0.15);
+    backdrop-filter: blur(10px);
+}
+
+.message-card h1 {
+    color: #b04f75;
+    font-size: 35px;
+    margin-bottom: 25px;
+}
+
+#typingText {
+    color: #8d5269;
+    font-size: 22px;
+    line-height: 1.7;
+    min-height: 120px;
+    margin-bottom: 25px;
+}
+
+#nextSurpriseBtn {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 30px;
+    background: #d76c91;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#nextSurpriseBtn:hover {
+    transform: scale(1.06);
+    background: #bc547a;
+}
+
+/* Birthday Surprise Page */
+
+ 
+
+.birthday-card {
+    max-width: 650px;
+    padding: 45px 30px;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 10px 40px rgba(180, 70, 110, 0.15);
+}
+
+.birthday-card h1 {
+    color: #b34d75;
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.birthday-message {
+    color: #8e526b;
+    font-size: 20px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+#surpriseBtn {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 30px;
+    background: #d85b89;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#surpriseBtn:hover {
+    transform: scale(1.08);
+    background: #c74475;
+}
+
+
+/* Hidden Birthday Letter */
+
+.letter-box {
+    display: none;
+    margin-top: 30px;
+    padding: 25px;
+    border-radius: 20px;
+    background: rgba(255, 240, 246, 0.9);
+    animation: letterAppear 1s ease;
+}
+
+.letter-box h2 {
+    color: #b34d75;
+    margin-bottom: 15px;
+}
+
+.letter-box p {
+    color: #805268;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+@keyframes letterAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Memories Gallery */
+
+.memory-gallery {
+    margin-top: 35px;
+}
+
+.memory-gallery h2 {
+    color: #b34d75;
+    margin-bottom: 20px;
+}
+
+.memory-photos {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.memory-photos img {
+    width: 160px;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(160, 80, 110, 0.15);
+    transition: transform 0.3s ease;
+}
+
+.memory-photos img:hover {
+    transform: scale(1.05) rotate(-2deg);
+}
+
+@media (max-width: 480px) {
+    .memory-photos img {
+        width: 120px;
+        height: 150px;
+    }
+}
+
+
+.next-surprise {
+    text-align: center;
+    padding: 60px 20px;
+    margin: 40px auto;
+    max-width: 600px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+}
+
+.next-surprise h2 {
+    color: #f8d78b;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.next-surprise p {
+    color: #b34d75;
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.next-surprise button {
+    background: linear-gradient(135deg, #d4af37, #f8d78b);
+    color: #222;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.next-surprise button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(248, 215, 139, 0.5);
+}
+
+
+.birthday-screen {
+    animation: birthdayAppear 1s ease;
+}
+
+.birthday-screen h1 {
+    color: #f8d78b;
+    font-size: 35px;
+    margin: 20px 0;
+}
+
+.birthday-cake {
+    font-size: 90px;
+    margin: 20px;
+    animation: cakeBounce 2s infinite;
+}
+
+.birthday-screen h3 {
+    color: #f8d78b;
+    margin-top: 25px;
+}
+
+.balloons {
+    font-size: 40px;
+    animation: balloonFloat 3s ease-in-out infinite;
+}
+
+@keyframes birthdayAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes cakeBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes balloonFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+
+
+.music-btn {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: #f8d78b;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.music-btn:hover {
+    transform: scale(1.05);
+}
+
+
+
+/* PREMIUM BIRTHDAY SCENE */
+
+.birthday-screen {
+    position: relative;
+    overflow: hidden;
+    padding: 45px 20px;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at center, #302044 0%, #100b18 75%);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    border-radius: 25px;
+    box-shadow: 0 0 45px rgba(212, 175, 55, 0.12);
+    animation: birthdayAppear 1s ease;
+}
+
+.birthday-screen h1 {
+    color: #f5d88a;
+    font-size: clamp(28px, 5vw, 42px);
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+    margin: 20px 0;
+}
+
+.birthday-screen p {
+    color: #e8dced;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.birthday-screen h3 {
+    color: #e7c778;
+    margin-top: 25px;
+}
+
+/* BALLOONS */
+
+.balloon-stage {
+    height: 180px;
+    position: relative;
+    max-width: 380px;
+    margin: 0 auto;
+}
+
+.balloon {
+    position: absolute;
+    width: 58px;
+    height: 76px;
+    border-radius: 50% 50% 45% 45%;
+    box-shadow:
+        inset -10px -8px 15px rgba(0, 0, 0, 0.20),
+        inset 10px 10px 15px rgba(255, 255, 255, 0.20),
+        0 0 18px rgba(255, 255, 255, 0.08);
+    animation: balloonDrift 4s ease-in-out infinite;
+}
+
+.balloon::after {
+    content: "";
+    position: absolute;
+    bottom: -7px;
+    left: 24px;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 8px solid currentColor;
+}
+
+.balloon span {
+    position: absolute;
+    top: 76px;
+    left: 28px;
+    width: 1px;
+    height: 75px;
+    background: rgba(255, 255, 255, 0.45);
+}
+
+.balloon-one {
+    left: 8%;
+    top: 35px;
+    background: linear-gradient(135deg, #d9b65c, #8b6720);
+    color: #b58b35;
+    animation-delay: 0s;
+}
+
+.balloon-two {
+    left: 28%;
+    top: 0px;
+    background: linear-gradient(135deg, #d9a8d9, #774c91);
+    color: #9b68b1;
+    animation-delay: 0.7s;
+}
+
+.balloon-three {
+    left: 48%;
+    top: 35px;
+    background: linear-gradient(135deg, #f5d88a, #b58b35);
+    color: #c7a54e;
+    animation-delay: 1.2s;
+}
+
+.balloon-four {
+    left: 68%;
+    top: 5px;
+    background: linear-gradient(135deg, #9f8bd8, #514078);
+    color: #7662a6;
+    animation-delay: 0.4s;
+}
+
+.balloon-five {
+    left: 85%;
+    top: 45px;
+    background: linear-gradient(135deg, #e5b0a7, #a55d68);
+    color: #bb747b;
+    animation-delay: 1.5s;
+}
+
+/* CAKE */
+
+.cake-wrapper {
+    position: relative;
+    height: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 5px auto 25px;
+}
+
+.cake {
+    position: relative;
+    width: 220px;
+    height: 180px;
+    animation: cakeFloat 3s ease-in-out infinite;
+}
+
+.cake-glow {
+    position: absolute;
+    width: 250px;
+    height: 180px;
+    background: radial-gradient(
+        ellipse,
+        rgba(232, 190, 91, 0.23),
+        transparent 70%
+    );
+    filter: blur(15px);
+}
+
+.cake-plate {
+    position: absolute;
+    bottom: 5px;
+    left: 10px;
+    width: 200px;
+    height: 22px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #f1dfb0, #9d7937);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.cake-bottom {
+    position: absolute;
+    bottom: 27px;
+    left: 25px;
+    width: 170px;
+    height: 65px;
+    border-radius: 12px 12px 20px 20px;
+    background: linear-gradient(180deg, #d9a06c, #9c593d);
+    box-shadow: inset 0 -10px 15px rgba(0, 0, 0, 0.15);
+}
+
+.cake-middle {
+    position: absolute;
+    bottom: 82px;
+    left: 35px;
+    width: 150px;
+    height: 55px;
+    border-radius: 12px 12px 16px 16px;
+    background: linear-gradient(180deg, #f2d5c2, #d99c9c);
+}
+
+.cake-top {
+    position: absolute;
+    bottom: 125px;
+    left: 45px;
+    width: 130px;
+    height: 35px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #fff1d6, #e9b9c5);
+    z-index: 2;
+}
+
+/* CREAM DRIPS */
+
+.cake-top::after {
+    content: "";
+    position: absolute;
+    top: 17px;
+    left: 5px;
+    width: 120px;
+    height: 22px;
+    background:
+        radial-gradient(circle at 15px 0, #f5d6df 16px, transparent 17px),
+        radial-gradient(circle at 45px 0, #f5d6df 20px, transparent 21px),
+        radial-gradient(circle at 75px 0, #f5d6df 17px, transparent 18px),
+        radial-gradient(circle at 110px 0, #f5d6df 20px, transparent 21px);
+}
+
+/* CANDLES */
+
+.candles {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 18px;
+    z-index: 5;
+}
+
+.candle {
+    position: relative;
+    width: 12px;
+    height: 42px;
+    border-radius: 4px;
+    background: repeating-linear-gradient(
+        45deg,
+        #f8e6a6,
+        #f8e6a6 5px,
+        #ba8b3d 5px,
+        #ba8b3d 8px
+    );
+}
+
+.flame {
+    position: absolute;
+    top: -19px;
+    left: 1px;
+    width: 10px;
+    height: 17px;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    background: radial-gradient(circle, #fff7bb 10%, #ffb53e 65%, #ff751c);
+    box-shadow: 0 0 14px #ffb83d, 0 0 25px #ff9e2f;
+    animation: flameFlicker 0.7s ease-in-out infinite alternate;
+}
+
+/* ANIMATIONS */
+
+@keyframes balloonDrift {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+    50% {
+        transform: translateY(-15px) rotate(5deg);
+    }
+}
+
+@keyframes cakeFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes flameFlicker {
+    0% {
+        transform: rotate(-45deg) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: rotate(-40deg) scale(0.85);
+        opacity: 0.8;
+    }
+}
+
+/* ===== ULTRA PREMIUM BIRTHDAY THEME ===== */
+
+.birthday-screen {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 50px 20px;
+    border-radius: 28px;
+    background:
+        radial-gradient(ellipse at 50% 38%, rgba(126, 81, 111, 0.28), transparent 55%),
+        radial-gradient(ellipse at bottom, #28203a, #090910 75%);
+    border: 1px solid rgba(230, 195, 124, 0.25);
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.45),
+        inset 0 0 40px rgba(217, 174, 105, 0.05);
+}
+
+.birthday-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background-image:
+        radial-gradient(circle, rgba(255, 223, 157, 0.8) 1px, transparent 2px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.5) 1px, transparent 2px);
+    background-size: 110px 110px, 170px 170px;
+    background-position: 0 0, 60px 40px;
+    animation: starGlow 5s ease-in-out infinite alternate;
+}
+
+.birthday-screen h1 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(32px, 6vw, 48px);
+    letter-spacing: 3px;
+    color: #f6dfaa;
+    text-shadow: 0 0 30px rgba(220, 174, 95, 0.35);
+}
+
+.birthday-screen p {
+    max-width: 480px;
+    margin: 12px auto;
+    color: #e7dce8;
+    line-height: 1.9;
+    letter-spacing: 0.5px;
+    font-size: 15px;
+}
+
+.birthday-screen h3 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    color: #e6c785;
+}
+
+/* BALLOON UPGRADE */
+
+.balloon {
+    width: 65px;
+    height: 86px;
+    border-radius: 50% 50% 45% 45%;
+    position: absolute;
+    box-shadow:
+        inset -13px -13px 22px rgba(0, 0, 0, 0.28),
+        inset 12px 12px 18px rgba(255, 255, 255, 0.18),
+        0 0 22px rgba(218, 184, 111, 0.12);
+}
+
+.balloon::before {
+    content: "";
+    position: absolute;
+    top: 14px;
+    left: 12px;
+    width: 13px;
+    height: 25px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    transform: rotate(25deg);
+    filter: blur(1px);
+}
+
+.balloon::after {
+    content: "";
+    position: absolute;
+    bottom: -7px;
+    left: 28px;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 8px solid currentColor;
+}
+
+/* CAKE STAGE */
+
+.cake-wrapper {
+    position: relative;
+    height: 290px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 25px auto;
+}
+
+.cake-glow {
+    position: absolute;
+    width: 300px;
+    height: 250px;
+    background: radial-gradient(
+        circle,
+        rgba(255, 199, 99, 0.22),
+        rgba(180, 104, 154, 0.08) 40%,
+        transparent 72%
+    );
+    filter: blur(25px);
+    animation: glowPulse 3s ease-in-out infinite alternate;
+}
+
+/* CAKE BODY */
+
+.cake {
+    position: relative;
+    width: 240px;
+    height: 210px;
+    animation: cakeFloat 4s ease-in-out infinite;
+    filter: drop-shadow(0 25px 30px rgba(0, 0, 0, 0.3));
+}
+
+.cake-bottom {
+    position: absolute;
+    bottom: 25px;
+    left: 25px;
+    width: 190px;
+    height: 75px;
+    border-radius: 14px 14px 24px 24px;
+    background: linear-gradient(
+        90deg,
+        #6e334d,
+        #b46c83 25%,
+        #e4a9b4 50%,
+        #b46c83 75%,
+        #6e334d
+    );
+    box-shadow:
+        inset 0 -12px 18px rgba(63, 21, 40, 0.4),
+        inset 0 8px 10px rgba(255, 255, 255, 0.16);
+}
+
+.cake-bottom::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #f3d5a1, #fff2d4, #f3d5a1);
+    box-shadow: 0 0 10px rgba(255, 219, 150, 0.4);
+}
+
+.cake-middle {
+    position: absolute;
+    bottom: 88px;
+    left: 43px;
+    width: 154px;
+    height: 62px;
+    border-radius: 12px 12px 16px 16px;
+    background: linear-gradient(
+        90deg,
+        #9c5c6f,
+        #f0c7d0 30%,
+        #ffe5df 50%,
+        #f0c7d0 70%,
+        #9c5c6f
+    );
+    box-shadow:
+        inset 0 -9px 15px rgba(116, 58, 70, 0.25),
+        inset 0 8px 12px rgba(255, 255, 255, 0.18);
+}
+
+.cake-middle::after {
+    content: "";
+    position: absolute;
+    top: 15px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #d9a15f, #fff0bd, #d9a15f);
+}
+
+/* TOP FROSTING */
+
+.cake-top {
+    position: absolute;
+    bottom: 135px;
+    left: 53px;
+    width: 134px;
+    height: 43px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fff0e6, #e9b8c9, #fff1e5);
+    box-shadow:
+        0 5px 10px rgba(0, 0, 0, 0.1),
+        inset 0 4px 10px rgba(255, 255, 255, 0.5);
+    z-index: 2;
+}
+
+.cake-top::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 22px;
+    width: 124px;
+    height: 30px;
+    background:
+        radial-gradient(ellipse at 10% 0, #eab9cb 15px, transparent 16px),
+        radial-gradient(ellipse at 32% 0, #eab9cb 18px, transparent 19px),
+        radial-gradient(ellipse at 54% 0, #eab9cb 16px, transparent 17px),
+        radial-gradient(ellipse at 76% 0, #eab9cb 19px, transparent 20px),
+        radial-gradient(ellipse at 95% 0, #eab9cb 15px, transparent 16px);
+}
+
+/* CAKE PLATE */
+
+.cake-plate {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    width: 216px;
+    height: 23px;
+    border-radius: 50%;
+    background: linear-gradient(
+        180deg,
+        #fff0c7,
+        #d7ad63 45%,
+        #8c6634
+    );
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.3),
+        0 0 15px rgba(255, 222, 149, 0.15);
+}
+
+.cake-plate::after {
+    content: "";
+    position: absolute;
+    inset: 4px 12px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 248, 220, 0.6);
+}
+
+/* CANDLE DETAILS */
+
+.candles {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 22px;
+    z-index: 5;
+}
+
+.candle {
+    width: 13px;
+    height: 45px;
+    border-radius: 5px;
+    background: repeating-linear-gradient(
+        135deg,
+        #f8e5b3 0px,
+        #f8e5b3 5px,
+        #b8894c 5px,
+        #b8894c 8px
+    );
+    box-shadow:
+        0 0 8px rgba(255, 225, 163, 0.25),
+        inset 2px 0 3px rgba(255, 255, 255, 0.4);
+}
+
+.flame {
+    width: 12px;
+    height: 19px;
+    top: -21px;
+    left: 1px;
+    background: radial-gradient(
+        ellipse at 50% 70%,
+        #fff9d5 0%,
+        #ffdb66 35%,
+        #ff8d32 70%,
+        transparent 100%
+    );
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    box-shadow:
+        0 0 15px #ffcc65,
+        0 0 30px rgba(255, 153, 53, 0.6);
+}
+
+/* MUSIC BUTTON */
+
+.music-btn {
+    padding: 14px 30px;
+    border: 1px solid rgba(245, 219, 159, 0.5);
+    border-radius: 50px;
+    background: linear-gradient(135deg, #d4af68, #f7e4b1, #b98b45);
+    color: #251525;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 25px rgba(215, 175, 103, 0.18);
+    transition: 0.4s ease;
+}
+
+.music-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(215, 175, 103, 0.35);
+}
+
+/* ANIMATIONS */
+
+@keyframes glowPulse {
+    from {
+        transform: scale(0.95);
+        opacity: 0.6;
+    }
+    to {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+}
+
+@keyframes starGlow {
+    from {
+        opacity: 0.25;
+    }
+    to {
+        opacity: 0.8;
+    }
+}
+
+
+
+
+
+.flame.blown {
+    animation: candleBlown 0.5s forwards;
+}
+
+@keyframes candleBlown {
+    to {
+        opacity: 0;
+        transform: scale(0) rotate(45deg);
+        filter: blur(5px);
+    }
+}
+
+.cake.celebrated {
+    animation: cakeCelebration 0.8s ease;
+}
+
+@keyframes cakeCelebration {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.12);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+.confetti-piece {
+    position: absolute;
+    top: -20px;
+    width: 8px;
+    height: 14px;
+    background: #d4af37;
+    z-index: 20;
+    pointer-events: none;
+    animation: confettiFall linear forwards;
+}
+
+.confetti-piece:nth-child(3n) {
+    background: #f5d88a;
+}
+
+.confetti-piece:nth-child(3n+1) {
+    background: #dba3bb;
+}
+
+.confetti-piece:nth-child(3n+2) {
+    background: #fff1d0;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(750px) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+
+
+
+
+/* Premium Letter Button */
+
+.letter-surprise {
+    margin-top: 35px;
+    text-align: center;
+}
+
+.envelope-btn {
+    padding: 16px 32px;
+    border: 1px solid rgba(255, 215, 150, 0.5);
+    border-radius: 50px;
+    background: linear-gradient(135deg, #6d285c, #3b1748);
+    color: #ffe6b5;
+    font-size: 16px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(212, 150, 255, 0.25);
+    transition: all 0.4s ease;
+}
+
+.envelope-btn:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 0 30px rgba(255, 215, 150, 0.4);
+    background: linear-gradient(135deg, #8b3472, #542060);
+}
+
+
+
+/* Birthday Letter Overlay */
+
+.letter-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 5, 20, 0.85);
+    backdrop-filter: blur(12px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    padding: 20px;
+}
+
+.birthday-letter {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    padding: 40px 30px;
+    background: linear-gradient(145deg, #fff4e6, #f8dfc3);
+    color: #544528;
+    border-radius: 20px;
+    box-shadow: 0 0 50px rgba(255, 215, 150, 0.25);
+    text-align: center;
+    transform: scale(0.8);
+    opacity: 0;
+    transition: 0.5s ease;
+}
+
+.letter-overlay.show .birthday-letter {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.letter-content h2 {
+    color: #8b6536;
+    margin-bottom: 25px;
+}
+
+.letter-content p {
+    font-size: 16px;
+    line-height: 1.9;
+    margin: 18px 0;
+}
+
+.letter-content h3 {
+    margin-top: 25px;
+    color: #a54d72;
+}
+
+.letter-icon {
+    display: block;
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.close-letter {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    border: none;
+    background: transparent;
+    color: #8b365c;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.close-letter:hover {
+    transform: rotate(90deg);
+    transition: 0.3s;
+}
+
+
+/* Letter text visibility fix */
+
+.birthday-letter {
+    color: #54283e !important;
+    background: #fff4e6 !important;
+}
+
+.birthday-letter h2,
+.birthday-letter h3,
+.birthday-letter p {
+    color: #54283e !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.letter-content {
+    color: #54283e !important;
+}
+
+.letter-content p {
+    font-size: 17px !important;
+    line-height: 1.9 !important;
+}
+
+
+/* Handwritten Birthday Letter */
+
+.birthday-letter .letter-content p {
+    font-family: 'Caveat', cursive !important;
+    font-size: 25px !important;
+    line-height: 1.6 !important;
+}
+
+.birthday-letter .letter-content h2,
+.birthday-letter .letter-content h3 {
+    font-family: 'Caveat', cursive !important;
+    font-size: 35px !important;
+}
+
+
+
+/* Floating hearts inside letter */
+
+.birthday-letter::before,
+.birthday-letter::after {
+    content: "♥";
+    position: absolute;
+    color: rgba(190, 70, 110, 0.18);
+    font-size: 45px;
+    animation: letterHeartFloat 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.birthday-letter::before {
+    top: 15px;
+    left: 20px;
+}
+
+.birthday-letter::after {
+    bottom: 15px;
+    right: 20px;
+    animation-delay: 2s;
+}
+
+@keyframes letterHeartFloat {
+    0%, 100% {
+        transform: translateY(0px) rotate(-10deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(10deg);
+    }
+}
+
+
+
+/* Secret Surprise Button */
+
+.secret-btn {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: 1px solid #b76e79;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #9d4567, #73304f);
+    color: #fff4e6;
+    font-family: 'Caveat', cursive;
+    font-size: 23px;
+    cursor: pointer;
+    transition: 0.4s ease;
+}
+
+.secret-btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 20px rgba(157, 69, 103, 0.4);
+}
+
+.secret-message {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 15px;
+    background: rgba(157, 69, 103, 0.12);
+    animation: secretReveal 0.8s ease;
+}
+
+.secret-message p {
+    font-family: 'Caveat', cursive !important;
+    font-size: 26px !important;
+    color: #8b365c !important;
+}
+
+@keyframes secretReveal {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Premium Memory Gallery */
+
+.memory-section {
+    margin-top: 70px;
+    width: 100%;
+    text-align: center;
+}
+
+.memory-section h2 {
+    color: #ffe6b5;
+    font-size: 32px;
+    margin-bottom: 35px;
+    letter-spacing: 2px;
+}
+
+.memory-gallery {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 20px;
+}
+
+.memory-card {
+    width: 260px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 215, 150, 0.3);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+    transition: 0.5s ease;
+}
+
+.memory-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 0 30px rgba(255, 215, 150, 0.2);
+}
+
+.memory-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.memory-card p {
+    color: #ffe6b5;
+    font-family: 'Caveat', cursive;
+    font-size: 24px;
+    margin-top: 15px;
+}
+
+/* Memory Reveal Animation */
+
+.memory-card {
+    opacity: 0;
+    animation: memoryReveal 1.2s ease forwards;
+}
+
+.memory-card:nth-child(1) {
+    animation-delay: 0.3s;
+}
+
+.memory-card:nth-child(2) {
+    animation-delay: 0.8s;
+}
+
+.memory-card:nth-child(3) {
+    animation-delay: 1.3s;
+}
+
+@keyframes memoryReveal {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* Mobile Responsive Birthday Screen */
+
+@media (max-width: 600px) {
+
+    .birthday-screen {
+        padding: 25px 15px;
+        overflow-x: hidden;
+    }
+
+    .birthday-screen h1 {
+        font-size: 30px;
+    }
+
+    .birthday-screen p {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    .cake-wrapper {
+        transform: scale(0.85);
+        margin: 10px 0;
+    }
+
+}
+
+/* Mobile Responsive Memory Gallery */
+
+@media (max-width: 600px) {
+
+    .memory-section {
+        margin-top: 40px;
+        padding: 0 10px;
+    }
+
+    .memory-section h2 {
+        font-size: 26px;
+    }
+
+    .memory-gallery {
+        flex-direction: column;
+        gap: 25px;
+        padding: 10px;
+    }
+
+    .memory-card {
+        width: 100%;
+        max-width: 320px;
+        box-sizing: border-box;
+    }
+
+    .memory-card img {
+        width: 100%;
+        height: auto;
+        max-height: 400px;
+        object-fit: contain;
+    }
+
+}
+
+
+/* Mobile Responsive Birthday Letter */
+
+@media (max-width: 600px) {
+
+    .birthday-letter {
+        width: 100%;
+        max-width: 380px;
+        padding: 30px 18px;
+        max-height: 85vh;
+        overflow-y: auto;
+        box-sizing: border-box;
+    }
+
+    .letter-content h2 {
+        font-size: 30px !important;
+    }
+
+    .letter-content p {
+        font-size: 22px !important;
+        line-height: 1.6 !important;
+    }
+
+    .letter-content h3 {
+        font-size: 30px !important;
+    }
+
+    .secret-btn {
+        font-size: 20px;
+    }
+
+}
+
+
+/* Mobile Responsive Buttons */
+
+@media (max-width: 600px) {
+
+    button {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .envelope-btn {
+        padding: 14px 22px;
+        font-size: 15px;
+    }
+
+    .music-btn {
+        margin-top: 15px;
+    }
+
+    .secret-btn {
+        padding: 12px 20px;
+    }
+
+    #surpriseBtn,
+    #yesBtn {
+        padding: 12px 24px;
+        font-size: 16px;
+    }
+
+}
+
+/* Mobile Responsive Heart Balloon Screen */
+@media (max-width: 600px) {
+    #balloonScreen {
+        padding: 15px;
+        overflow: hidden;
+    }
+
+    #balloonContainer {
+        width: 100%;
+        max-width: 100%;
+        transform: scale(0.75);
+        transform-origin: center;
+    }
+}
+
+
+/* Mobile Responsive Welcome Page */
+@media (max-width: 600px) {
+    .welcome-page {
+        padding: 20px;
+        text-align: center;
+    }
+
+    .welcome-page h1 {
+        font-size: 30px;
+    }
+
+    .welcome-page p {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .welcome-page button {
+        padding: 12px 25px;
+        font-size: 16px;
+    }
+}
