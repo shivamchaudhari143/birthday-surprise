@@ -1799,3 +1799,14 @@ button:hover {
         overflow: hidden;
     }
 }
+
+@media (max-width: 600px) {
+    .real-tree {
+        transform: scale(0.72);
+        transform-origin: center center;
+    }
+
+    .tree-scene {
+        overflow: hidden;
+    }
+}
