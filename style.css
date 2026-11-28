@@ -1791,3 +1791,11 @@ button:hover {
         font-size: 16px;
     }
 }
+
+
+/* Mobile Tree Branch Fix */
+@media (max-width: 600px) {
+    #balloonContainer {
+        overflow: hidden;
+    }
+}
